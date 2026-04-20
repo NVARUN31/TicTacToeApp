@@ -8,7 +8,7 @@ public class TicTacToe {
 
         char[][] board = {
             {'-', '-', '-'},
-            {'-', 'X', '-'},
+            {'-', '-', '-'},
             {'-', '-', '-'}
         };
 
@@ -20,16 +20,17 @@ public class TicTacToe {
         System.out.print("Enter column (0-2): ");
         int col = sc.nextInt();
 
-        if (row >= 0 && row < 3 && col >= 0 && col < 3) {
+        char symbol = 'X';
 
-            if (board[row][col] == '-') {
-                System.out.println("Valid Move");
-            } else {
-                System.out.println("Cell Already Occupied");
+        board[row][col] = symbol;
+
+        System.out.println("Updated Board:");
+
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
             }
-
-        } else {
-            System.out.println("Invalid Index");
+            System.out.println();
         }
     }
 }
